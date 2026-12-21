@@ -30,10 +30,12 @@ start "WCA - watch SCSS" cmd /k "cd /d "%~dp0warmup" && npm run watch-css"
 
 rem Chay web server o thu muc goc du an va mo trinh duyet
 cd /d "%~dp0"
-start "" http://localhost:5500/warmup/home.html
 echo.
 echo Dang chay: http://localhost:5500/warmup/home.html
 echo Coming soon: http://localhost:5500/coming-soon/index.html
-echo Dong cua so nay de tat server.
+echo Dong cua so nay de tat server. Trinh duyet se tu mo khi server san sang.
 echo.
-npx --yes http-server -p 5500 -c-1
+npx --yes http-server -p 5500 -c-1 -o /warmup/home.html
+echo.
+echo [!] Server da dung hoac bi loi. Chup man hinh cua so nay gui lai nhe.
+pause
