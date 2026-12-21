@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var viewport = document.querySelector("meta[name=viewport]");
+        if (!viewport) {
+          viewport = document.createElement("meta");
+          viewport.name = "viewport";
+          document.head.appendChild(viewport);
+        }
+        if (screen.width >= 768) {
+          viewport.content = "width=1440";
+        } else {
+          viewport.content =
+            "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0";
+        }
+      })();
+    </script>
+
+    <title>WECHOICE 2026 - Warmup</title>
+    <meta
+      name="description"
+      content="WeChoice Awards 2026 - Làm điều trái tim hát: đề cử từ cộng đồng, các mốc thời gian, nhìn lại WeChoice Awards 2025 và tin tức mới nhất."
+    />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/importHtml.js"></script>
+  </head>
+
+  <body data-page="home">
+    <!-- PAGE TYPE: HOME PAGE -->
+
+    <main class="home-layout wca2026-main">
+      <div data-html-module="assets/html-modules/header.html"></div>
+      <!-- INSERT HTML HERE -->
+      <!-- Hero -->
+      <section
+        class="hero-news"
+        aria-label="WeChoice Awards 2026"
+        data-kv-src="https://event.mediacdn.vn/wca/2026/warmup/skin/hero-kv/kv.json"
+      >
+        <h1 class="sr-only">WeChoice Awards 2026 - Làm điều trái tim hát</h1>
+        <canvas class="hero-news__canvas" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- About -->
+      <section class="about" id="gioi-thieu">
+        <div class="about__head">
+          <p class="about__label">Về WeChoice Awards 2026</p>
+          <div class="about__content">
+            <p class="about__text">
+              Có thể là một công trình theo đuổi cả đời, một dự án gây dựng từ con số không, hay một
+              việc tử tế lặp lại suốt nhiều năm. Dù lớn hay nhỏ, điều tốt đẹp nào cũng bắt đầu từ
+              một người dám làm, và thành hình vì người đó không dừng lại.
+            </p>
+            <p class="about__text">
+              Năm nay, WeChoice Awards kể chuyện những người như thế. Làm điều trái tim hát - dám
+              làm điều mình tin và bền bỉ tạo nên điều tốt đẹp.
+            </p>
+            <a class="wca-btn wca-btn--block-mob" href="#gioi-thieu" title="Về WeChoice Awards 2026">
+              <span class="wca-btn__icon">
+                <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow.svg" width="42" height="42" alt="" />
+              </span>
+              <span class="wca-btn__label">Về WeChoice Awards 2026</span>
+            </a>
+          </div>
+        </div>
+        <h2 class="about__title">
+          <span class="about__title-line">Làm điều</span> <span class="about__title-line">trái tim hát</span>
+        </h2>
+        <p class="about__scroll" aria-hidden="true">
+          <span class="about__scroll-text">Cuộn để xem thêm</span>
+          <svg
+            class="about__scroll-arrow"
+            width="11"
+            height="19"
+            viewBox="0 0 11 18.6154"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              transform="matrix(1 0 0 -1 0 18.6154)"
+              d="M11 5.5868L5.5 0L0 5.5868L1.28906 6.8962L4.57617 3.55722V18.6154H6.42383V3.55722L9.71094 6.8962L11 5.5868Z"
+              fill="currentColor"
+            />
+          </svg>
+        </p>
+      </section>
+
+      <!-- Nomination -->
+      <section class="category-block nomination" id="de-cu">
+        <div
+          class="nomination__cover"
+          data-asset-base="https://event.mediacdn.vn/wca/2026/warmup/skin/nomination"
+          aria-label="Banner đề cử từ cộng đồng"
+        >
+          <canvas class="nomination__cover-canvas" aria-hidden="true"></canvas>
+          <div class="nomination__cover-scrim" aria-hidden="true"></div>
+          <div class="nomination__cover-copy">
+            <div class="nomination__cover-eb">
+              <p class="nomination__cover-eyebrow">ĐỀ CỬ TỪ CỘNG ĐỒNG</p>
+            </div>
+            <div class="nomination__cover-win">
+              <h2 class="nomination__cover-title">
+                <span>ĐÃ CÓ</span>
+                <span><span class="nomination__cover-num">105</span> LƯỢT ĐỀ CỬ</span>
+                <span>TỪ CỘNG ĐỒNG</span>
+                <span>ĐƯỢC GỬI VỀ</span>
+                <span>WECHOICE AWARDS</span>
+                <span>2026</span>
+              </h2>
+            </div>
+            <a
+              class="nomination__cover-cta"
+              data-fancybox
+              data-src="#submit-popup"
+              href="javascript:;"
+              title="Gửi đề cử"
+            >
+              <i><img src="https://event.mediacdn.vn/wca/2026/warmup/skin/nomination/cta-icon.svg" width="20" height="20" alt="" /></i>
+              <b>GỬI ĐỀ CỬ</b>
+            </a>
+          </div>
+          <span class="nomination__cover-error" hidden>Trình duyệt không có WebGL2</span>
+        </div>
+
+        <div class="nomination__list">
+          <nav class="nomination-filter" aria-label="Hạng mục đề cử">
+            <h3 class="nomination-filter__heading">
+              <span class="nomination-filter__heading-pre">Tất cả </span>Đề cử<br />từ cộng đồng
+            </h3>
+            <ul class="nomination-filter__list">
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Tất cả hạng mục"
+                  >Tất cả hạng mục</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item is-active">
+                <a
+                  class="nomination-filter__link"
+                  href="#"
+                  aria-current="true"
+                  title="Nhân vật truyền cảm hứng"
+                  >Nhân vật truyền cảm hứng</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a
+                  class="nomination-filter__link"
+                  href="#"
+                  title="Ca sĩ/ Rapper được yêu thích nhất"
+                  >Ca sĩ/ Rapper được yêu thích nhất</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Phim điện ảnh của năm"
+                  >Phim điện ảnh của năm</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Sự kiện âm nhạc/ Concert của năm"
+                  >Sự kiện âm nhạc/ Concert của năm</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Album/ EP của năm"
+                  >Album/ EP của năm</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a
+                  class="nomination-filter__link"
+                  href="#"
+                  title="Nghệ sĩ có hoạt động nổi bật của năm"
+                  >Nghệ sĩ có hoạt động nổi bật của năm</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Sự kiện văn hóa du lịch của năm"
+                  >Sự kiện văn hóa du lịch của năm</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Sứ giả lan tỏa văn hóa"
+                  >Sứ giả lan tỏa văn hóa</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Cùng Việt Nam rực rỡ"
+                  >Cùng Việt Nam rực rỡ</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Rising Artist">Rising Artist</a>
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Young Face">Young Face</a>
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Young Space">Young Space</a>
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Dự án CSR Truyền Cảm Hứng"
+                  >Dự án CSR Truyền Cảm Hứng</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+              <li class="nomination-filter__item">
+                <a class="nomination-filter__link" href="#" title="Vươn mình ra biển lớn"
+                  >Vươn mình ra biển lớn</a
+                >
+                <p class="nomination-filter__desc">
+                  Hạng mục vinh danh những cá nhân hoặc tập thể có câu chuyện lay động trái tim,
+                  đánh thức những rung cảm tích cực và lan tỏa động lực sống mạnh mẽ đến cộng đồng
+                </p>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="nomination-feed">
+            <ul class="article-list article-list--nominee">
+              <div
+                data-html-module="assets/html-modules/warmup-nominee-item.html"
+                data-item-count="12"
+              ></div>
+            </ul>
+            <a class="nomination-feed__more" href="#" title="Xem thêm đề cử">Xem thêm đề cử</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="timeline" id="timeline">
+        <header class="timeline__head">
+          <p class="timeline__label">WCA Timeline</p>
+          <h2 class="timeline__title">Các mốc thời gian của<br class="u-hide-mob" /> WeChoice Awards 2026</h2>
+        </header>
+        <ol class="timeline__list">
+          <li class="timeline__item timeline-item timeline-item--active">
+            <div class="timeline-item__thumb">
+              <img
+                class="timeline-item__img"
+                src="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-nominate.webp"
+                data-srcset="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-nominate.webp 1x, https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-nominate-2x.webp 2x"
+                width="640"
+                height="252"
+                loading="lazy"
+                alt="Giai đoạn độc giả đề cử WeChoice Awards 2026"
+              />
+            </div>
+            <div class="timeline-item__body">
+              <div class="timeline-item__info">
+                <p class="timeline-item__status">
+                  <svg
+                    class="timeline-item__dot"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11.156" cy="11.156" r="11.156" fill="currentColor" />
+                  </svg>
+                  <span>Đang diễn ra</span>
+                </p>
+                <p class="timeline-item__date">21.12.2026<br />6.1.2027</p>
+              </div>
+              <div class="timeline-item__content">
+                <p class="timeline-item__desc">
+                  Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình
+                  đời sống người trẻ Việt Nam trong năm.
+                </p>
+                <h3 class="timeline-item__title">Giai đoạn<br />độc giả đề cử</h3>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item timeline-item">
+            <div class="timeline-item__thumb">
+              <img
+                class="timeline-item__img"
+                src="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-vote.webp"
+                data-srcset="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-vote.webp 1x, https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-vote-2x.webp 2x"
+                width="640"
+                height="252"
+                loading="lazy"
+                alt="Giai đoạn độc giả bình chọn WeChoice Awards 2026"
+              />
+            </div>
+            <div class="timeline-item__body">
+              <div class="timeline-item__info">
+                <p class="timeline-item__status">
+                  <svg
+                    class="timeline-item__dot"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11.156" cy="11.156" r="11.156" fill="currentColor" /></svg
+                  ><span>Sắp diễn ra</span>
+                </p>
+                <p class="timeline-item__date">7.1.2027<br />2.1.2027</p>
+              </div>
+              <div class="timeline-item__content">
+                <p class="timeline-item__desc">
+                  Cùng bình chọn cho những gương mặt, xu hướng và thương hiệu đang định hình đời
+                  sống người trẻ Việt Nam trong năm.
+                </p>
+                <h3 class="timeline-item__title">Giai đoạn<br />độc giả bình chọn</h3>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item timeline-item">
+            <div class="timeline-item__thumb">
+              <img
+                class="timeline-item__img"
+                src="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-gala.webp"
+                data-srcset="https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-gala.webp 1x, https://event.mediacdn.vn/wca/2026/warmup/skin/wca26-tl-img-gala-2x.webp 2x"
+                width="640"
+                height="252"
+                loading="lazy"
+                alt="Đêm Gala vinh danh và trao giải WeChoice Awards 2026"
+              />
+            </div>
+            <div class="timeline-item__body">
+              <div class="timeline-item__info">
+                <p class="timeline-item__status">
+                  <svg
+                    class="timeline-item__dot"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11.156" cy="11.156" r="11.156" fill="currentColor" /></svg
+                  ><span>Sắp diễn ra</span>
+                </p>
+                <p class="timeline-item__date">23.1.2027</p>
+              </div>
+              <div class="timeline-item__content">
+                <p class="timeline-item__desc">
+                  Đêm Gala WeYoung 2026 diễn ra lúc 19h30 ngày 20/12/2026 tại Phố đi bộ Nguyễn Huệ,
+                  TP. Hồ Chí Minh.
+                </p>
+                <h3 class="timeline-item__title">Gala vinh danh<br />và trao giải</h3>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- WCA 2025 Recap -->
+      <section class="recap" id="wca-2025">
+        <div class="recap__inner">
+          <p class="recap__label">WCA 2025 Recap</p>
+          <div class="recap__body">
+            <h2 class="recap__title">Nhìn lại<br />WeChoice<br />Awards<br />2025</h2>
+            <p class="recap__desc">
+              Kể câu chuyện mới về một Việt Nam vươn mình, kiêu hãnh, căng tràn nhiệt huyết và tinh
+              thần cống hiến cho tương lai. Một câu chuyện mà bất cứ ai trong chúng ta, dù bình dị,
+              nhỏ bé, đều thấy mình là một phần trong đó.
+            </p>
+          </div>
+          <a class="wca-btn" href="#wca-2025" title="WeChoice Awards 2025">
+            <span class="wca-btn__icon">
+              <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow.svg" width="42" height="42" alt="" />
+            </span>
+            <span class="wca-btn__label">WeChoice Awards 2025</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section class="category-block news" id="tin-tuc">
+        <h2 class="news__title">Tin tức</h2>
+        <ul class="article-list article-list--news">
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+          <li class="article-item">
+            <article class="article-card article-card--news">
+              <a
+                class="article-card__thumb-link"
+                href="#"
+                title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+              >
+                <img
+                  class="article-card__thumb"
+                  src="assets/images/hero-cover.webp"
+                  width="480"
+                  height="276"
+                  loading="lazy"
+                  alt="Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                />
+              </a>
+              <div class="article-card__info">
+                <div class="article-card__text">
+                  <a class="article-card__category-link" href="#" title="Kenh14.vn">Kenh14.vn</a>
+                  <h3 class="article-card__title">
+                    <a
+                      class="article-card__title-link"
+                      href="#"
+                      title="Read article: Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định hình đời sống người trẻ Việt Nam trong năm."
+                      >Gửi về WeYoung Awards 2026 những gương mặt, xu hướng và thương hiệu đang định
+                      hình đời sống người trẻ Việt Nam trong năm.</a
+                    >
+                  </h3>
+                </div>
+                <a class="article-card__cta" href="#" tabindex="-1" aria-hidden="true">
+                  <img src="https://event.mediacdn.vn/wca/2026/warmup/skin/cta-arrow-icon-dark.svg" width="32" height="32" alt="" />
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+      <div data-html-module="assets/html-modules/footer.html"></div>
+      <div data-html-module="assets/html-modules/submit-popup.html"></div>
+      <div data-html-module="assets/html-modules/nominee-detail-popup.html"></div>
+    </main>
+
+    <script src="js/jquery-4.0.0.slim.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/fancybox.umd.js"></script>
+    <script type="module" src="js/init-dist.js"></script>
+  </body>
+</html>

@@ -1,0 +1,399 @@
+// ── Base ──
+// 1rem = 10px at the 1920px design width, scales with the viewport
+html {
+  font-size: calc(100vw / 192);
+  -webkit-text-size-adjust: 100%;
+
+  @media (max-width: 1199px) {
+    font-size: 10px;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--color-wca-black);
+  background: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+// Fancybox marks its viewport draggable (grab cursor); popups are static HTML content,
+// so the cursor is reset to `auto`: the browser then shows the I-beam over text, the arrow
+// elsewhere, and elements with their own cursor (pointer, text, not-allowed) keep it
+.fancybox__viewport.is-draggable,
+.fancybox__viewport.is-dragging {
+  cursor: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Mobile-only line-break helpers (Figma mobile breaks lines differently from desktop)
+.u-hide-mob {
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.u-br-mob {
+  @media (max-width: 767px) {
+    display: block;
+  }
+}
+
+.home-layout {
+  padding-top: 8rem;
+
+  @media (max-width: 767px) {
+    padding-top: 5rem;
+  }
+}
+
+// ── CTA button (dark by default, --light = white) ──
+.wca-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 5rem;
+  padding: 0.4rem;
+  background: var(--color-wca-black);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.41;
+  letter-spacing: -0.128rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.12s;
+
+  // Hover: the light block grows from the icon cell across the button, label inverts via blend
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.4rem;
+    width: 4.2rem;
+    background: #fff;
+    transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    width: calc(100% - 0.8rem);
+  }
+
+  &:active {
+    transform: translateY(0.1rem);
+  }
+
+  &:focus-visible {
+    outline: 0.3rem solid #f95377;
+    outline-offset: 0.3rem;
+  }
+
+  &__icon {
+    position: relative;
+    display: grid;
+    flex: 0 0 4.2rem;
+    place-items: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+
+      &.fly {
+        animation: wcaBtnArrow 0.55s both;
+      }
+    }
+  }
+
+  &__label {
+    position: relative;
+    padding: 0 1.6rem;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--color-wca-black);
+
+    &::before {
+      background: var(--color-wca-black);
+    }
+
+    .wca-btn__icon img {
+      filter: invert(1);
+    }
+  }
+
+  // mobile only: full-width bar, centered label in the display font (Figma mobile CTA)
+  &--block-mob {
+    @media (max-width: 767px) {
+      display: flex;
+      width: 100%;
+      font-family: var(--font-title);
+      letter-spacing: 0;
+
+      .wca-btn__label {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  }
+
+  // full-width form button, centered label
+  &--block {
+    display: flex;
+    width: 100%;
+
+    .wca-btn__label {
+      flex: 1;
+      text-align: center;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+
+    &::before {
+      width: 4.2rem;
+    }
+
+    &:active {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &__label {
+      color: ButtonText;
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+@keyframes wcaBtnArrow {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.3);
+  }
+  38% {
+    transform: translate(3.2rem, -3.2rem);
+    animation-timing-function: step-end;
+  }
+  52% {
+    transform: translate(-3.2rem, 3.2rem);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wca-btn::before,
+  .wca-btn__icon img {
+    transition: none;
+    animation: none;
+  }
+}
+
+// ── Article card (nominee + news) ──
+.article-list {
+  display: grid;
+  column-gap: 0.8rem;
+}
+
+.article-item {
+  position: relative;
+  min-width: 0;
+
+  // vertical divider between cards, aligned with the info area
+  &:not(:nth-child(4n))::after {
+    content: "";
+    position: absolute;
+    right: -0.8rem;
+    bottom: 0;
+    width: 0.8rem;
+    height: var(--info-h, 18.1rem);
+    background: var(--color-line);
+    pointer-events: none;
+
+    @media (max-width: 1199px) {
+      display: none;
+    }
+  }
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+
+  &__thumb-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: var(--thumb-ratio, 480 / 275.82);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 3rem rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+    }
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__info {
+    display: flex;
+    flex: 1;
+    flex-direction: var(--info-dir, row);
+    justify-content: space-between;
+    gap: var(--info-gap, 3.2rem);
+    min-height: var(--info-h, 18.1rem);
+    padding: var(--info-pad, 1.6rem 2rem);
+    background: #fff;
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--text-gap, 1.6rem);
+    min-width: 0;
+    min-height: var(--text-h, 0);
+  }
+
+  &__category-link {
+    font-size: var(--cat-size, 1.6rem);
+    line-height: 1.32;
+    letter-spacing: var(--cat-ls, -0.016rem);
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-family: var(--font-title);
+    font-size: var(--title-size, 1.6rem);
+    font-weight: 400;
+    line-height: var(--title-lh, 1.4);
+    letter-spacing: var(--title-ls, 0.048rem);
+  }
+
+  &__title-link {
+    display: block;
+  }
+
+  &__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-ink-60);
+    font-size: var(--desc-size, 1.6rem);
+    line-height: 1.32;
+    letter-spacing: var(--desc-ls, -0.016rem);
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  &__cta {
+    flex: 0 0 3.2rem;
+    align-self: var(--cta-align, flex-end);
+    width: 3.2rem;
+    height: 3.2rem;
+
+    img {
+      display: block;
+    }
+  }
+
+  // Nominee: portrait thumb, text stacked over CTA
+  &--nominee {
+    --thumb-ratio: 269.5 / 336.875;
+    --info-dir: column;
+    --info-h: 25.9rem;
+    --info-pad: 2rem;
+    --text-gap: 1rem;
+    --title-size: 2rem;
+    --title-lh: 1.25;
+    --title-ls: 0.06rem;
+    --info-gap: 1rem;
+    --cta-align: flex-start;
+
+    // Figma mobile: 4:5 thumb, 483px card (info block 236.75px)
+    @media (max-width: 767px) {
+      --thumb-ratio: 201 / 251.25;
+      --info-h: 23.675rem;
+      --info-pad: 1.6rem 2rem;
+      --text-gap: 1rem;
+      --title-size: 1.6rem;
+      --title-ls: 0.048rem;
+      --desc-size: 1.2rem;
+      --desc-ls: -0.012rem;
+    }
+  }
+
+  // News: landscape thumb, text beside CTA
+  &--news {
+    --thumb-ratio: 480 / 275.82;
+    --info-h: 18.1rem;
+    --text-h: 14.9rem;
+
+    // Figma mobile: full-width 160:100 thumb, 12px category + 16px title
+    @media (max-width: 767px) {
+      --thumb-ratio: 160 / 100;
+      --info-h: auto;
+      --info-pad: 1.6rem 2rem;
+      --text-h: 0;
+      --info-gap: 3.2rem;
+      --cta-align: flex-start;
+      --cat-size: 1.2rem;
+      --cat-ls: -0.012rem;
+      --title-size: 1.6rem;
+      --title-lh: 1.25;
+      --title-ls: 0.048rem;
+    }
+  }
+}
